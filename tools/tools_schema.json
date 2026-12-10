@@ -1,0 +1,66 @@
+[
+  {
+    "name": "exec_bin",
+    "description": "Run JIT kernel.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "kernel_id": {"type": "string", "enum": ["advect_fast", "diffuse_adapt", "grn_boost", "quantum_sync"]},
+        "intensity": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+      },
+      "required": ["kernel_id", "intensity"]
+    }
+  },
+  {
+    "name": "patch_dna",
+    "description": "Patch cohort gene.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target_group": {"type": "string", "enum": ["all", "low_atp", "high_shear", "boundary"]},
+        "gene_idx": {"type": "integer", "minimum": 0, "maximum": 7},
+        "delta": {"type": "number", "minimum": -0.5, "maximum": 0.5}
+      },
+      "required": ["target_group", "gene_idx", "delta"]
+    }
+  },
+  {
+    "name": "set_field",
+    "description": "Deposit 3D field.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "field": {"type": "integer", "minimum": 0, "maximum": 3},
+        "x": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "y": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "z": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "val": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+      },
+      "required": ["field", "x", "y", "z", "val"]
+    }
+  },
+  {
+    "name": "step",
+    "description": "Set step burst.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "ticks": {"type": "integer", "minimum": 1, "maximum": 5000},
+        "mut": {"type": "number", "minimum": 0.0, "maximum": 0.25}
+      },
+      "required": ["ticks", "mut"]
+    }
+  },
+  {
+    "name": "emit_mesh",
+    "description": "Export 3D mesh.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "resolution": {"type": "integer", "minimum": 16, "maximum": 64},
+        "format": {"type": "string", "enum": ["glb", "obj"]}
+      },
+      "required": ["resolution", "format"]
+    }
+  }
+]

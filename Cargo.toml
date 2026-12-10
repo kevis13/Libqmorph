@@ -1,0 +1,44 @@
+[package]
+name = "qmorph"
+version = "0.1.0"
+edition = "2021"
+description = "Unified bare-metal quantum-bio-geometry native computational engine"
+license = "Apache-2.0"
+readme = "README.md"
+keywords = ["simulation", "quantum", "physics", "jit", "geometry"]
+categories = ["simulation", "science"]
+
+[lib]
+name = "qmorph"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "qmorph_cli"
+path = "src/bin/qmorph_cli.rs"
+
+[dependencies]
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+wgpu = { version = "24", default-features = false, features = ["wgc", "wgsl"] }
+pollster = "0.4"
+bytemuck = { version = "1.21", features = ["derive"] }
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1.5"
+
+[[bench]]
+name = "engine_benchmarks"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false
+
+[profile.bench]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

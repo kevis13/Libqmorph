@@ -1,0 +1,25 @@
+# Rust build cache (5.4 GB - rebuild with `cargo build --release`)
+/target/
+*.pdb
+*.obj
+*.exp
+
+# Python virtual environment & caches
+/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated datasets & traces (regenerate via tools/generate_dataset.py)
+*.jsonl
+*.glb
+
+# Keep only the final Needle 3 runtime + best 8L & 6L models; exclude old versions & 230 MB base checkpoint
+models/needle3/*
+!models/needle3/libcactus.dll
+!models/needle3/qmorph_needle3_8L_v7.cact
+!models/needle3/qmorph_needle3_6L_v7.cact
+
+# OS noise
+.DS_Store
+Thumbs.db
