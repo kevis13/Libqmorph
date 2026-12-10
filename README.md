@@ -281,7 +281,31 @@ Generate the train/val/test splits first (if not already present), then fine-tun
 ```
 
 ---
+## Benchmarks
 
+Measured on Windows `x86_64` (8 logical cores, `AVX2+FMA`, CPU-only inference).
+
+### Simulation Engine (`qmorph_cli --release`)
+
+| Workload (200 ticks, 12x12x12 grid, up to 256 cells) | Total Time | Time / Tick | Peak Engine Memory | Operator Calls / Rejections |
+| :--- | :---: | :---: | :---: | :---: |
+| Core engine only (no operator) | 260.4 ms | 1.30 ms/tick (~768 ticks/s) | 192.8 KB | 0 / 0 |
+| Core engine + `qmorph_needle3_8L_v7.cact` (every 50 ticks) | 3,504.4 ms | 17.52 ms/tick | 192.8 KB | 4 / 0 |
+
+### Needle 3 Local Operator (`tools/benchmark.py`, 30 iterations)
+
+| Model (`W4A8` `.cact`) | File Size | Mean Latency | p50 Latency | p95 Latency | Throughput | RAM Delta (Total RSS) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `qmorph_needle3_8L_v7.cact` *(recommended)* | 26.12 MiB | 334.8 ms | 293.8 ms | 471.2 ms | 2.99 calls/s | +16.7 MiB (42.6 MiB) |
+| `qmorph_needle3_6L_v7.cact` *(ultra-light)* | 16.62 MiB | 190.9 ms | 186.4 ms | 198.5 ms | 5.24 calls/s | +11.5 MiB (37.2 MiB) |
+
+### Accuracy on Unseen Test Split (`tools/validate_model.py`, N = 100, 4 threads)
+
+For the recommended **`qmorph_needle3_8L_v7.cact`** model:
+- **Invalid call rate:** `0.0%` (strict schema & bounds validated)
+- **Overall tool selection accuracy:** `76.0%` (`100%` on `patch_dna`, `step`, and `emit_mesh`)
+- **Exact argument accuracy:** `70.7%` (`100%` on categorical, coordinate, and integer arguments; `91.7%` on floats)
+- **Safe abstention accuracy:** `82.0%`
 ## License
 
 Apache-2.0
